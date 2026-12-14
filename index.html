@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ImportStore: artículos importados seleccionados al detal y al mayor, con catálogo actualizado y atención directa por WhatsApp." />
+
+  <!-- Se pega al publicar la web en internet: -->
+  <!-- <meta name="google-site-verification" content="TU_CODIGO_DE_SEARCH_CONSOLE" /> -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
+
+  <title>ImportStore | Artículos Importados</title>
+  <style>
+    /* =========================================================
+       DISEÑO ELEGANTE Y MINIMALISTA (Paleta Obsidiana & Champagne)
+       ========================================================= */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --primary: #111111;          /* Negro obsidiana */
+      --primary-soft: #1f1f1f;
+      --accent: #b89352;           /* Dorado champagne */
+      --accent-hover: #9c793c;
+      --whatsapp: #1e8e4e;         /* Verde esmeralda sobrio */
+      --whatsapp-hover: #166e3c;
+      --bg: #f5f1e8;               /* Marfil champagne */
+      --card-bg: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e5dec9;
+      --shadow-sm: 0 6px 18px rgba(17, 17, 17, 0.05);
+      --shadow-lg: 0 20px 42px rgba(17, 17, 17, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(184, 147, 82, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 78%, rgba(184, 147, 82, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #f7f4ec 0%, #f2ece0 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(17, 17, 17, 0.10), 0 0 0 1px rgba(184, 147, 82, 0.45);
+      border-color: var(--accent);
+    }
+    /* CABECERA CON EFECTO CRISTAL */
+    header {
+      background: rgba(17, 17, 17, 0.94);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 1.1rem 6%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(184, 147, 82, 0.25);
+    }
+
+    .nav-top {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: var(--accent);
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* BOTONES REFINADOS */
+    .btn {
+      border: 1px solid transparent;
+      padding: 0.62rem 1.15rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    header .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111;
+    }
+
+    header .btn-primary:hover {
+      background: #cfa966;
+      border-color: #cfa966;
+    }
+
+    .btn-whatsapp {
+      background: transparent;
+      border: 1px solid var(--whatsapp);
+      color: var(--whatsapp);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    header .btn-whatsapp {
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
+    header .btn-whatsapp:hover {
+      background: var(--whatsapp);
+      border-color: var(--whatsapp);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: #f5f5f4;
+    }
+
+    /* BUSCADOR E HISTORIAL */
+    .search-section {
+      max-width: 1240px;
+      margin: 2.2rem auto 1.2rem;
+      padding: 0 6%;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+      background: #fff;
+      padding: 0.45rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--accent);
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.8rem;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .history-box {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .history-chip {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: 0.2s;
+    }
+
+    .history-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .clear-history {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.78rem;
+      text-decoration: underline;
+      margin-left: 0.3rem;
+    }
+
+    .clear-history:hover {
+      color: #b91c1c;
+    }
+
+    /* FILTROS DE CATEGORÍA */
+    .categories {
+      max-width: 1240px;
+      margin: 0 auto 2rem;
+      padding: 0 6%;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* CATÁLOGO DE PRODUCTOS */
+    .catalog {
+      max-width: 1240px;
+      margin: 0 auto 5rem;
+      padding: 0 6%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(184, 147, 82, 0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #f4f4f5;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.02);
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-stock {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .badge-transit {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      line-height: 1.35;
+    }
+
+    .card-title:hover {
+      color: var(--accent-hover);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      flex: 1;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .card-price,
+    .wholesale-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid #f4f4f5;
+    }
+
+    .wholesale-price .currency-symbol,
+    .card-price .currency-symbol {
+      color: var(--accent-hover);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+      .wholesale-price .unit-label,
+      .card-price .unit-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+      margin-left: 0.15rem;
+      }
+      .card-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 auto;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    /* PANTALLA DE DETALLE DEL PRODUCTO (MODAL) */
+    .product-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      z-index: 300;
+    }
+
+    .product-modal-backdrop.open {
+      display: flex;
+    }
+
+    .product-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      background: #f5f5f4;
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .modal-grid img {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .modal-full-desc {
+      font-size: 0.9rem;
+      color: var(--text);
+      white-space: pre-line;
+      margin: 1rem 0;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 680px) {
+      .modal-grid { grid-template-columns: 1fr; }
+    }
+
+    /* CARRITO LATERAL */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: #fff;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+      z-index: 200;
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 1.75rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .cart-drawer.open { right: 0; }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .cart-header h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin: 1.2rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.8rem;
+      gap: 0.8rem;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.2rem;
+    }
+
+    .cart-footer .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .cart-footer .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    /* BOTÓN FLOTANTE DE ATENCIÓN AL CLIENTE */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 0.8rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .whatsapp-float:hover {
+      background: var(--accent);
+      color: #111;
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      background: var(--primary);
+      color: #a1a1aa;
+      text-align: center;
+      padding: 2.5rem 6%;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(184, 147, 82, 0.25);
+      letter-spacing: 0.3px;
+    }
+    /* MODAL LEGAL */
+    .legal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      z-index: 400;
+    }
+
+    .legal-backdrop.open {
+      display: flex;
+    }
+
+    .legal-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .legal-modal h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .legal-modal p {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+      line-height: 1.65;
+      }
+
+    .footer-legal-links {
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      }
+
+    .footer-legal-links button {
+      background: none;
+      border: none;
+      color: #d4b475;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+      }
+
+    .footer-legal-links button:hover {
+      color: #fff;
+      }
+    /* Fuente condensada para el titular impactante y métricas */
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap');
+
+    /* Enlaces centrales del menú en cabecera */
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+      }
+
+    .nav-links a {
+      color: #d4d4d8;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      }
+
+   /* Portada con fondo del avión y buque + degradado para resaltar el texto */
+    .hero-showcase {
+      position: relative;
+      min-height: 490px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.72) 50%, rgba(10, 10, 10, 0.42) 100%),
+        url("img/hero-importaciones.jpg") center/cover no-repeat,
+        #0d0d0d;
+      color: #ffffff;
+      padding: 3.5rem 6%;
+      border-bottom: 1px solid rgba(184, 147, 82, 0.3);
+      overflow: hidden;
+      }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+      }
+
+    .hero-content {
+      max-width: 660px;
+      }
+
+    .hero-tag {
+      display: inline-block;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      }
+
+    .hero-title {
+      font-family: 'Oswald', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(3rem, 6vw, 4.9rem);
+      font-weight: 700;
+      line-height: 0.94;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+      color: #ffffff;
+      }
+
+    .hero-title span {
+      color: var(--accent);
+      display: block;
+      }
+
+    .hero-subtitle {
+      color: #e4e4e7;
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+      }
+
+    .hero-btn-main:hover {
+      background: #cfa966;
+      border-color: #cfa966;
+      transform: translateY(-2px);
+      }
+
+    .hero-btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.2rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      }
+
+    .hero-stat-num {
+      font-family: 'Oswald', 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #ffffff;
+      text-transform: uppercase;
+      }
+
+    .hero-stat-num .accent-text {
+      color: var(--accent);
+      }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: #a1a1aa;
+      margin-top: 0.3rem;
+      }
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(17, 17, 17, 0.75);
+      color: #ffffff;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      }
+
+    .gallery-nav-btn:hover {
+      background: var(--accent);
+      color: #111111;
+      border-color: var(--accent);
+      }
+
+    .gallery-nav-btn.prev { left: 10px; }
+    .gallery-nav-btn.next { right: 10px; }
+
+    /* VISOR DE GALERÍA LIMPIO EN EL MODAL */
+    .modal-gallery-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      }
+
+    /* Solo afecta el visor dentro del modal de producto */
+    .product-modal .modal-grid {
+      align-items: stretch;
+      }
+
+    .product-modal .modal-gallery-box {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      }
+
+   .product-modal .modal-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 360px;
+      background: #f8f8f8;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      }
+
+    .product-modal .modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: none;
+      }
+
+    /* Asegura que las flechas queden dentro del cuadro de la foto */
+    .product-modal .modal-stage .gallery-nav-btn.prev {
+      left: 12px;
+      z-index: 3;
+      }
+
+    .product-modal .modal-stage .gallery-nav-btn.next {
+      right: 12px;
+      z-index: 3;
+      }
+    /* =========================================================
+       ANIMACIONES ELEGANTES Y MICRO-INTERACCIONES
+       ========================================================= */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+        }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+      }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+        }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        }
+      }
+
+    @keyframes badgePulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); color: var(--accent); }
+      100% { transform: scale(1); }
+      }
+
+    .catalog .card {
+      animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+    /* Pequeño escalonado para las primeras tarjetas */
+    .catalog .card:nth-child(2) { animation-delay: 0.06s; }
+    .catalog .card:nth-child(3) { animation-delay: 0.12s; }
+    .catalog .card:nth-child(4) { animation-delay: 0.18s; }
+
+    .product-modal-backdrop.open .product-modal,
+    .legal-backdrop.open .legal-modal {
+      animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+    .cart-pulse {
+      display: inline-block;
+      animation: badgePulse 0.35s ease;
+      }
+
+    /* Detalle elegante al pasar el cursor sobre el botón de WhatsApp flotante */
+    .whatsapp-float {
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(184, 147, 82, 0.28);
+      }
+
+    /* Detalle suave en imágenes dentro del modal al cambiar de foto */
+    .product-modal .modal-stage img {
+      transition: opacity 0.22s ease;
+      }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        }
+      }
+        /* =========================================================
+      ANIMACIONES LLAMATIVAS Y EXPERIENCIA INTERACTIVA
+      ========================================================= */
+    html {
+      scroll-behavior: smooth;
+      }
+
+    @keyframes cardFlyIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+        }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        }
+      }
+
+    @keyframes modalBounceIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+        }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        }
+      }
+
+    @keyframes contactGlow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(184, 147, 82, 0.75);
+        background-color: rgba(184, 147, 82, 0.22);
+        color: #ffffff;
+        }
+      70% {
+        box-shadow: 0 0 24px 6px rgba(184, 147, 82, 0.25);
+        background-color: rgba(184, 147, 82, 0.14);
+        color: #ffffff;
+        }
+      100% {
+        box-shadow: 0 0 0 0 rgba(184, 147, 82, 0);
+        background-color: transparent;
+        }
+      }
+
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+      }
+
+    /* Entrada animada de productos */
+    .catalog .card {
+      animation: cardFlyIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+    .catalog .card:nth-child(2) { animation-delay: 0.07s; }
+    .catalog .card:nth-child(3) { animation-delay: 0.14s; }
+    .catalog .card:nth-child(4) { animation-delay: 0.21s; }
+
+    /* Efecto brillo diagonal en botones principales */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      } 
+
+    .btn-primary:hover::after {
+      left: 140%;
+      }
+
+    /* Subrayado dorado animado en enlaces del menú */
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+      }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: width 0.28s ease;
+      }
+
+    .nav-links a:hover::after {
+      width: 100%;
+      }
+
+    /* Modal con entrada elástica suave */
+    .product-modal-backdrop.open .product-modal,
+    .legal-backdrop.open .legal-modal {
+      animation: modalBounceIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+    /* Resaltado temporal del teléfono al llegar desde Contacto */
+    #footerContactText {
+      display: inline-block;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+      }
+
+    .contact-highlight {
+      animation: contactGlow 1.8s ease-out;
+      }
+
+    /* Pulso del contador del carrito */
+    .cart-pulse {
+      display: inline-block;
+      animation: badgePop 0.35s ease;
+      }
+
+    /* Toast flotante de confirmación al agregar producto */
+    .toast-notice {
+      position: fixed;
+      bottom: 82px;
+      right: 24px;
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 250;
+      }
+
+    .toast-notice.show {
+      opacity: 1;
+      transform: translateY(0);
+      }
+  </style>
+</head>
+<body>
+<!-- CABECERA -->
+  <header>
+    <div class="nav-top">
+      <div class="logo">Import<span>Store</span></div>
+
+      <nav class="nav-links">
+        <a href="mayor.html">Venta al Mayor</a>
+        <a href="javascript:void(0)" onclick="openLegalModal('terms')">Garantía</a>
+        <a href="#footerContactText" onclick="scrollToContact(event)">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="headerWhatsappBtn" href="#" target="_blank" class="btn btn-whatsapp">
+          Atención al Cliente
+        </a>
+        <button class="btn btn-primary" onclick="toggleCart()">
+          Carrito (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PORTADA PRINCIPAL -->
+  <section class="hero-showcase">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-tag">Importación Directa •  Venta al Detal y al Mayor</span>
+        <h1 class="hero-title">
+          Compra Importado
+          <span>Sin Vueltas</span>
+        </h1>
+        <p class="hero-subtitle">
+          Accesorios, audio, equipos y artículos seleccionados con garantía, atención directa y cotizaciones al mayor a partir de 5 unidades.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">Detal</div>
+          <div class="hero-stat-label">compra unitaria</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">5+ <span style="color: var(--accent);">UDS</span></div>
+          <div class="hero-stat-label">precios al mayor</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">1:1</div>
+          <div class="hero-stat-label">atención directa</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSCADOR Y FILTROS DE CATEGORÍA -->
+  <div class="catalog-toolbar" style="max-width:1240px;margin:1.8rem auto 1.6rem;padding:0 6%;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;">
+    <section class="search-section" style="flex:1 1 380px;margin:0;padding:0;">
+      <form class="search-bar" onsubmit="handleSearch(event)">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar productos importados (ej. audífonos, reloj, cargador)..."
+          oninput="if (!this.value.trim()) clearSearchAndReturn();"
+        />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+      <div class="history-box" id="historyContainer"></div>
+    </section>
+
+    <div class="categories" id="categoryButtons" style="margin:0;padding:0;">
+      <button class="cat-btn active" onclick="filterCategory('Todos', this)">Todos</button>
+      <button class="cat-btn" onclick="filterCategory('Audio', this)">Audio</button>
+      <button class="cat-btn" onclick="filterCategory('Accesorios', this)">Accesorios</button>
+      <button class="cat-btn" onclick="filterCategory('Equipos Medicos', this)">Equipo Médico</button>
+    </div>
+  </div>
+
+  <div id="wholesaleBanner" style="display:none; max-width:1240px; margin:0 auto 1.4rem; padding:1rem 1.4rem; background:#fff; border:1px solid rgba(184, 147, 82, 0.5); border-radius:10px; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <div>
+      <strong style="color:var(--primary); font-size:1rem;">Selección de Venta al Mayor</strong>
+      <p style="color:var(--muted); font-size:0.85rem; margin:0;">Mostrando únicamente productos seleccionados para compra al mayor (a partir de 5 unidades).</p>
+    </div>
+    <button type="button" class="btn btn-outline" onclick="exitWholesaleView()">Ver todo el catálogo</button>
+  </div>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="catalog" id="productCatalog">
+    <!-- Los productos se cargan automáticamente desde JavaScript -->
+  </main>
+
+  <!-- CARRITO LATERAL -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Tu Pedido</h3>
+      <button class="btn btn-outline" onclick="toggleCart()">Cerrar</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.8rem;">
+        Total: $<span id="cartTotal">0.00</span> USD
+      </p>
+      <button class="btn btn-whatsapp" style="width: 100%; justify-content: center;" onclick="checkoutWhatsApp()">
+        Enviar Pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- BOTÓN FLOTANTE DE CONTACTO DIRECTO -->
+  <a id="floatWhatsappBtn" href="#" target="_blank" class="whatsapp-float">
+    WhatsApp Soporte
+  </a>
+
+  <!-- PANTALLA DE DETALLE DEL PRODUCTO -->
+  <div class="product-modal-backdrop" id="productModalBackdrop" onclick="closeProductModal(event)">
+    <div class="product-modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+      <div class="modal-grid" id="productModalContent">
+        <!-- Se llena dinámicamente según el producto seleccionado -->
+      </div>
+    </div>
+  </div>
+ <!-- PIE DE PÁGINA -->
+  <footer>
+    <p id="footerContactText"></p>
+    <div class="footer-legal-links">
+      <button type="button" onclick="openLegalModal('privacy')">Política de Privacidad</button>
+      <button type="button" onclick="openLegalModal('terms')">Términos y Condiciones</button>
+      <button type="button" onclick="openLegalModal('cookies')">Política de Cookies</button>
+    </div>
+  </footer>
+
+  <!-- MODAL DE INFORMACIÓN LEGAL -->
+  <div class="legal-backdrop" id="legalBackdrop" onclick="closeLegalModal()">
+    <div class="legal-modal" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeLegalModal()">✕</button>
+      <div id="legalModalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    
+    const STORE_CONFIG = {
+      storeName: "ImportStore",
+      whatsappNumber: "5804148764306",
+      displayPhone: "+58 414-876-4306",
+      defaultMessage: "Hola, vengo de la página web y necesito atención al cliente."
+    };
+
+    const PRODUCTS = [
+       {
+        id: 1,
+        name: "Funda magnética protectora para iPhone",
+        category: "Accesorios",
+        price: 15.00,
+        wholesalePrice: 3.50,
+        wholesale: true,
+        status: "En Stock",
+        description: `• Diseño y tacto: Minimalista, limpio y suave tipo "segunda piel".
+        • Protección y estructura: TPU antiarañazos y panel rígido de PC que evita deformaciones.
+        • Compatibilidad magnética: Compatible con cargadores, tarjeteros, baterías y soportes magnéticos.`,
+        images:[
+        "img/forros_iphone.jpg.png",
+        "img/forro_iphone2.jpg.png"
+        ]
+      },
+      {
+        id: 2,
+        name: "Protector de pantalla premium de vidrio templado, antirrayaduras y de privacidad, con caja mágica para eliminar el polvo",
+        category: "Accesorios",
+        price: 10,
+        wholesalePrice: 5.00,
+        wholesale: true,
+        status: "En Stock",
+        description: `• Protección: Vidrio templado dureza 9H contra impactos y rayones.
+        • Opciones: Pantalla HD nítida o filtro de privacidad antihuellas.
+        • Compatibilidad: Series Samsung S22, S24, S25 y S26 (incluye kit de instalación; consultar precio por modelo).`,
+        images: [
+          "img/protector1.jpg",
+          "img/protector.jpg.webp"
+        ]
+      },
+      {
+        id: 3,
+        name: "Monitor automático electrónico de presión arterial de brazo",
+        category: "Equipos Medicos",
+        price: 20.00,
+        status: "En Stock",
+        description: `• Certificación: Estándares médicos CE e ISO13485.
+        • Funciones: Lectura por voz y apagado automático para ahorrar batería.
+        • Portabilidad: Diseño ligero para uso en casa o de viaje.`,
+        images: [
+          "img/tensiometro,jpg.png",
+          "img/tensiometro2.jpg.png"
+        ]
+      },
+      {
+        id: 4,
+        name: "Altavoz Bluetooth portátil BS03 con compatibilidad con tarjeta TF y memoria USB, micrófono integrado, luz RGB, audio estéreo inalámbrico, subwoofer y radio FM",
+        category: "Audio",
+        price: 20.00,
+        wholesalePrice: 10.00,
+        wholesale: true,
+        status: "En Stock",
+        description: `• Audio y luces: Sonido estéreo de 115 dB con bajos reforzados y luces LED RGB sincronizadas.
+        • Conectividad total: Bluetooth 5.3, micrófono manos libres, radio FM, USB, tarjeta TF y AUX.
+        • Portátil y resistente: Cuerpo de ABS ligero con correa y batería recargable de 3 a 5 horas.`,
+        images: [
+          "img/corneta_portatil.jpg.png",
+          "img/corneta2.jpg.png"
+
+        ]
+      },
+
+    ];
+
+    let wholesaleOnly = false;
+
+    function openWholesaleView(event) {
+      if (event) event.preventDefault();
+      wholesaleOnly = true;
+      currentCategory = "Todos";
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      const allBtn = document.querySelector("#categoryButtons .cat-btn");
+      if (allBtn) allBtn.classList.add("active");
+
+      const banner = document.getElementById("wholesaleBanner");
+      if (banner) banner.style.display = "flex";
+
+      renderProducts();
+      document.getElementById("productCatalog")?.scrollIntoView({ behavior: "smooth" });
+    }
+    function scrollToContact(event) {
+  if (event) event.preventDefault();
+  const footerEl = document.querySelector("footer");
+  const contactTextEl = document.getElementById("footerContactText");
+  if (!footerEl) return;
+
+  footerEl.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  if (contactTextEl) {
+    contactTextEl.classList.remove("contact-highlight");
+    void contactTextEl.offsetWidth;
+    contactTextEl.classList.add("contact-highlight");
+    }
+  }
+
+    function exitWholesaleView() {
+      wholesaleOnly = false;
+      const banner = document.getElementById("wholesaleBanner");
+      if (banner) banner.style.display = "none";
+      renderProducts();
+      }
+
+    let currentCategory = "Todos";
+    let currentSearch = "";
+    let cart = [];
+    const HISTORY_KEY = "importstore_search_history";
+
+    // Inicializar enlaces de atención al cliente
+    function initContactLinks() {
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(STORE_CONFIG.defaultMessage)}`;
+      document.getElementById("headerWhatsappBtn").href = url;
+      document.getElementById("floatWhatsappBtn").href = url;
+      document.getElementById("footerContactText").textContent =
+        `${STORE_CONFIG.storeName} | Atención directa: ${STORE_CONFIG.displayPhone}`;
+      }
+
+    // Función auxiliar para ignorar mayúsculas/minúsculas y tildes
+    function normalizeText(text) {
+      return String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+      }
+
+    function getProductImages(product) {
+      if (Array.isArray(product.images) && product.images.length > 0) {
+        return product.images;
+       }
+      return product.image ? [product.image] : [];
+      }
+    // Renderizar catálogo filtrado
+    function renderProducts() {
+      const container = document.getElementById("productCatalog");
+      const query = normalizeText(currentSearch);
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchWholesale = !wholesaleOnly || Boolean(p.wholesale);
+        const matchCat = currentCategory === "Todos" || p.category === currentCategory;
+        const searchableText = normalizeText(
+          `${p.name} ${p.category} ${p.status} ${p.description} ${p.fullDescription || ""}`
+        );
+        const matchText = !query || searchableText.includes(query);
+        return matchWholesale && matchCat && matchText;
+        });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1/-1; text-align:center; padding: 2rem 1rem; color:#64748b;">
+            <p style="margin-bottom: 1rem;">No se encontraron productos para "<strong>${currentSearch}</strong>".</p>
+            <button type="button" class="btn btn-primary" onclick="clearSearchAndReturn()">
+              Volver al catálogo
+            </button>
+          </div>
+        `;
+        return;
+        }
+
+      container.innerHTML = filtered.map(product => {
+        const badgeClass = product.status === "En Stock" ? "badge-stock" : "badge-transit";
+        const directMsg = encodeURIComponent(`Hola, me interesa el producto: ${product.name} ($${product.price.toFixed(2)}).`);
+        return `
+          <article class="card">
+           <img src="${getProductImages(product)[0] || ""}" alt="${product.name}" loading="lazy" decoding="async" onclick="openProductModal(${product.id})" />
+            <div class="card-body">
+              <span class="badge ${badgeClass}">${product.status}</span>
+              <h2 class="card-title" onclick="openProductModal(${product.id})">${product.name}</h2>
+              <p class="card-desc">${product.description}</p>
+              <div class="card-price">
+                <span class="currency-symbol">$</span>${product.price.toFixed(2)}
+                <span class="unit-label">USD</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-outline" onclick="openProductModal(${product.id})">Ver detalle</button>
+                <button class="btn btn-primary" onclick="addToCart(${product.id})">Agregar</button>
+                <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${directMsg}" target="_blank" class="btn btn-whatsapp">Consultar</a>
+              </div>
+            </div>
+          </article>
+        `;
+        }).join("");
+    }
+
+    function clearSearchAndReturn() {
+      const input = document.getElementById("searchInput");
+      if (input) input.value = "";
+      currentSearch = "";
+      renderProducts();
+      }
+      function handleSearch(event) {
+        event.preventDefault();
+        const input = document.getElementById("searchInput");
+        const term = input.value.trim();
+
+        if (!term) {
+          clearSearchAndReturn();
+          return;
+          }
+
+        currentSearch = term;
+        saveSearchTerm(currentSearch);
+        renderProducts();
+        }
+
+let activeModalImages = [];
+    let activeModalIndex = 0;
+
+    function renderModalGallery(productName) {
+      const mainImgEl = document.getElementById("modalMainImage");
+      const thumbsEl = document.getElementById("modalThumbs");
+      const counterEl = document.getElementById("modalPhotoCounter");
+      if (!mainImgEl || !activeModalImages.length) return;
+
+      mainImgEl.src = activeModalImages[activeModalIndex];
+      mainImgEl.alt = productName;
+
+      if (counterEl) {
+        counterEl.textContent = `${activeModalIndex + 1} / ${activeModalImages.length}`;
+        }
+
+      if (!thumbsEl) return;
+      if (activeModalImages.length <= 1) {
+        thumbsEl.innerHTML = "";
+        return;
+        }
+
+      thumbsEl.innerHTML = activeModalImages.map((src, idx) => `
+        <img
+          src="${src}"
+          alt="${productName} - vista ${idx + 1}"
+          class="gallery-thumb ${idx === activeModalIndex ? "active" : ""}"
+          onclick="setModalPhoto(${idx})"
+        />
+      `).join("");
+      }
+
+    function setModalPhoto(index) {
+      if (!activeModalImages.length) return;
+      activeModalIndex = (index + activeModalImages.length) % activeModalImages.length;
+      const productName = document.getElementById("modalMainImage")?.alt || "";
+      renderModalGallery(productName);
+      }
+
+    function openProductModal(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+
+      activeModalImages = getProductImages(product);
+      activeModalIndex = 0;
+
+      const badgeClass = product.status === "En Stock" ? "badge-stock" : "badge-transit";
+      const detailText = product.fullDescription || product.description;
+      const directMsg = encodeURIComponent(`Hola, quiero comprar al detal: ${product.name} ($${product.price.toFixed(2)} USD).`);
+      const wholesaleMsg = encodeURIComponent(`Hola, me interesa cotizar precios AL MAYOR del producto: ${product.name}. ¿Cuál es el precio por unidad?`);
+      const hasMultiple = activeModalImages.length > 1;
+
+      document.getElementById("productModalContent").innerHTML = `
+        <div class="modal-gallery-box">
+          <div class="modal-stage">
+            <img id="modalMainImage" src="${activeModalImages[0] || ""}" alt="${product.name}" />
+            ${hasMultiple ? `
+              <button type="button" class="gallery-nav-btn prev" aria-label="Foto anterior" onclick="setModalPhoto(activeModalIndex - 1)">‹</button>
+              <button type="button" class="gallery-nav-btn next" aria-label="Siguiente foto" onclick="setModalPhoto(activeModalIndex + 1)">›</button>
+            ` : ""}
+          </div>
+        </div>
+
+        <div>
+          <span class="badge ${badgeClass}">${product.status}</span>
+          <h2 style="font-size:1.4rem; margin-bottom:0.4rem;">${product.name}</h2>
+          <p style="color:var(--muted); font-size:0.85rem;">Categoría: ${product.category}</p>
+          <div style="font-size:1.5rem; font-weight:800; color:var(--primary); margin:0.8rem 0 0.4rem;">
+            $${product.price.toFixed(2)} USD <span style="font-size:0.8rem; font-weight:500; color:var(--muted);">(Precio detal)</span>
+          </div>
+
+          <div style="background: #faf8f5; border: 1px solid rgba(184, 147, 82, 0.45); border-radius: 8px; padding: 0.65rem 0.9rem; margin-bottom: 1rem; font-size: 0.84rem; color: #57534e;">
+            <strong style="color: #9c793c;">Disponible al Mayor:</strong> Descuentos especiales a partir de 5 unidades en adelante.
+          </div>
+
+          <div class="modal-full-desc">${detailText}</div>
+
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.2rem;">
+            <button class="btn btn-primary" onclick="addToCart(${product.id}); closeProductModal();">
+              Agregar al carrito
+            </button>
+            <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${directMsg}" target="_blank" class="btn btn-whatsapp">
+              Pedir al Detal
+            </a>
+            <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${wholesaleMsg}" target="_blank" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent-hover);">
+              Cotizar al Mayor
+            </a>
+          </div>
+        </div>
+      `;
+
+     renderModalGallery(product.name);
+      document.getElementById("productModalBackdrop").classList.add("open");
+      }
+
+    // Cerrar pantalla de producto
+    function closeProductModal() {
+      document.getElementById("productModalBackdrop").classList.remove("open");
+      }
+
+    // Gestión del Historial de Búsqueda en localStorage
+    function getSearchHistory() {
+      return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+      }
+
+    function saveSearchTerm(term) {
+      const clean = term.trim();
+      if (!clean) return;
+      let history = getSearchHistory().filter(item => item.toLowerCase() !== clean.toLowerCase());
+      history.unshift(clean); // Agrega al inicio
+      history = history.slice(0, 6); // Guarda máximo 6 búsquedas recientes
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+      renderSearchHistory();
+      }
+
+    function renderSearchHistory() {
+      const history = getSearchHistory();
+      const container = document.getElementById("historyContainer");
+      if (history.length === 0) {
+        container.innerHTML = "";
+        return;
+        }
+      container.innerHTML = `
+        <span>Búsquedas recientes:</span>
+        ${history.map(term => `<button class="history-chip" onclick="applyHistorySearch('${term.replace(/'/g, "\\'")}')">${term}</button>`).join("")}
+        <button class="clear-history" onclick="clearSearchHistory()">Borrar historial</button>
+      `;
+      }
+
+    function applyHistorySearch(term) {
+      document.getElementById("searchInput").value = term;
+      currentSearch = term;
+      renderProducts();
+      }
+
+    function clearSearchHistory() {
+      localStorage.removeItem(HISTORY_KEY);
+      renderSearchHistory();
+      }
+
+    function resetSearch() {
+      document.getElementById("searchInput").value = "";
+      currentSearch = "";
+      renderProducts();
+      }
+
+    function filterCategory(category, btnElement) {
+      currentCategory = category;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btnElement.classList.add("active");
+      renderProducts();
+      }
+
+    // Funciones del Carrito
+    function toggleCart() {
+      document.getElementById("cartDrawer").classList.toggle("open");
+      }
+
+    let toastTimer;
+    function showToast(text) {
+    const toast = document.getElementById("toastNotice");
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function addToCart(id) {
+    const item = PRODUCTS.find(p => p.id === id);
+    if (!item) return;
+    const existing = cart.find(c => c.id === id);
+    if (existing) {
+      existing.qty++;
+      } else {
+      cart.push({ ...item, qty: 1 });
+      }
+    updateCartUI();
+    showToast(`✓ ${item.name.slice(0, 32)}... agregado`);
+    document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+      }
+
+    function updateCartUI() {
+      const itemsContainer = document.getElementById("cartItems");
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      countEl.classList.remove("cart-pulse");
+      void countEl.offsetWidth;
+      countEl.classList.add("cart-pulse");
+      countEl.classList.remove("cart-pulse");
+      void countEl.offsetWidth;
+      countEl.classList.add("cart-pulse");
+      totalEl.textContent = totalAmount.toFixed(2);
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<p style="color:#64748b;">Tu carrito está vacío.</p>`;
+        return;
+        }
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br/>
+            <small>${item.qty} x $${item.price.toFixed(2)} USD</small>
+          </div>
+          <button class="btn btn-outline" onclick="removeFromCart(${item.id})">Quitar</button>
+        </div>
+      `).join("");
+      }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert("Agrega al menos un producto al carrito.");
+        return;
+        }
+      let message = `Hola ${STORE_CONFIG.storeName}, quiero realizar el siguiente pedido:\n\n`;
+      cart.forEach(item => {
+        message += `- ${item.qty}x ${item.name} ($${(item.price * item.qty).toFixed(2)})\n`;
+        });
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      message += `\n*Total estimado: $${total.toFixed(2)} USD*`;
+
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+      }
+
+    // Arrancar la web
+    initContactLinks();
+    renderSearchHistory();
+    renderProducts();
+    updateCartUI();
+    const LEGAL_DOCS = {
+      privacy: {
+        title: "Política de Privacidad",
+        body: `
+          <p>En <strong>${STORE_CONFIG.storeName}</strong> respetamos la privacidad de nuestros clientes. Los datos que compartes al realizar una consulta o pedido por WhatsApp (como nombre, teléfono o dirección de entrega) se utilizan exclusivamente para coordinar tu compra y brindarte atención.</p>
+          <p>No vendemos, alquilamos ni compartimos tu información personal con terceros ajenos a la gestión de tu pedido o envío.</p>
+        `
+        },
+      terms: {
+        title: "Términos y Condiciones",
+        body: `
+          <p><strong>Disponibilidad y precios:</strong> Los productos marcados como <em>En Stock</em> están listos para despacho inmediato; los marcados como <em>En Tránsito</em> están sujetos a tiempos estimados de llegada.</p>
+          <p><strong>Ventas al detal y al mayor:</strong> Los precios publicados corresponden a compras al detal salvo que se indique lo contrario. Las cotizaciones al mayor se confirman según volumen y disponibilidad.</p>
+          <p><strong>Garantía y cambios:</strong> Revisa las condiciones específicas de cada artículo antes de confirmar el pago. Cualquier reclamo debe reportarse al momento de recibir el producto.</p>
+        `
+        },
+      cookies: {
+        title: "Política de Cookies y Almacenamiento Local",
+        body: `
+          <p>Este sitio web utiliza almacenamiento local del navegador (<em>localStorage</em>) para recordar los productos añadidos a tu carrito y tu historial de búsquedas recientes, mejorando tu experiencia de navegación.</p>
+          <p>Puedes borrar estos datos en cualquier momento desde el botón de borrar historial o limpiando los datos de navegación de tu navegador.</p>
+        `
+        }
+      };
+
+    function openLegalModal(key) {
+      const doc = LEGAL_DOCS[key];
+      if (!doc) return;
+      document.getElementById("legalModalContent").innerHTML = `
+        <h2>${doc.title}</h2>
+        ${doc.body}
+      `;
+      document.getElementById("legalBackdrop").classList.add("open");
+      }
+
+    function closeLegalModal() {
+      document.getElementById("legalBackdrop").classList.remove("open");
+      }
+  </script>
+  <div id="toastNotice" class="toast-notice">✓ Producto agregado al carrito</div>
+</body>
+</html>
